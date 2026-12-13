@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: robotframework-assertion-engine
+  version: "5.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/robotframework-assertion-engine/robotframework_assertion_engine-${{ version }}.tar.gz
+  sha256: f8c1dd2757064808a432558f46a395da942f223d74a110419fc689992f9d600e
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core >=1.0.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - robotframework >=5.0.1
+    - robotframework-pythonlibcore >=3.0.0
+
+tests:
+  - python:
+      imports:
+        - assertionengine
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Generic way to create meaningful and easy to use assertions for the Robot Framework libraries.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/MarketSquare/AssertionEngine
+
+extra:
+  recipe-maintainers:
+    - rxm7706
